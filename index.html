@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VR Food World</title>
+
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+  <style>
+    body { margin: 0; }
+  </style>
+
+  <script>
+    AFRAME.registerComponent('show-equipment', {
+      schema: {
+        message: { type: 'string' },
+        model: { type: 'selector' }
+      },
+
+      init: function () {
+        this.el.addEventListener('click', () => {
+
+          document.querySelector('#infoText')
+            .setAttribute('value', this.data.message);
+
+          document.querySelectorAll('.food-model')
+            .forEach(m => m.setAttribute('visible', false));
+
+          if (this.data.model) {
+            this.data.model.setAttribute('visible', true);
+          }
+        });
+      }
+    });
+  </script>
+</head>
+
+<body>
+
+<a-scene background="color: #87CEEB">
+
+  <!-- Camera -->
+  <a-entity position="0 0 4" wasd-controls>
+    <a-entity camera look-controls position="0 1.6 0">
+      <a-cursor raycaster="objects: .clickable; far: 20" color="#FFD700"></a-cursor>
+    </a-entity>
+  </a-entity>
+
+  <!-- Lights -->
+  <a-light type="ambient" intensity="0.7"></a-light>
+  <a-light type="directional" position="1 5 2" intensity="0.8"></a-light>
+
+  <!-- Ground -->
+  <a-plane position="0 -1 0" rotation="-90 0 0"
+           width="15" height="15" color="#228B22"></a-plane> 
+
+
+
+  <!-- Walls -->
+  <a-plane position="0 2 -6" width="12" height="6" color="#FFF8DC"></a-plane> 
+  <a-plane position="-6 2 0" rotation="0 90 0" width="12" height="6" color="#FFE4C4"></a-plane>
+  <a-plane position="6 2 0" rotation="0 -90 0" width="12" height="6" color="#FFE4C4"></a-plane>
+
+  <!-- Title -->
+  <a-text id="infoText"
+          value="FOOD WORLD 🍔"
+          position="0 4.5 -5.8"
+          align="center"
+          width="10"
+          color="#8B0000">
+  </a-text>
+
+  <!-- 🍔 BURGER -->
+<a-entity id="burger3D" class="food-model"
+          gltf-model="url(realistic_burger.glb)"
+          position="0 0.2 2"
+          scale="0.05 0.05 0.05"
+          visible="false"
+          animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+</a-entity>
+
+
+  <!-- 🍟 FRIES -->
+  <a-entity id="fries3D" class="food-model"
+            gltf-model="url(french_fries_tray.glb)"
+            position="0 0.8 1"
+            scale="5 5 5"
+            visible="false"
+          >
+  </a-entity>
+
+  <!-- 🍕 PIZZA -->
+  <a-entity id="pizza3D" class="food-model"
+            gltf-model="url(pizza.glb)"
+            position="0 0 1"
+            scale="5 5 5"
+            visible="false"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 9000">
+  </a-entity>
+
+  <!-- 🍗 CHICKEN -->
+  <a-entity id="chicken3D" class="food-model"
+            gltf-model="url(krispy_fried_chicken.glb)"
+            position="0 0.5 2"
+            scale="5 5 5"
+            visible="false"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 8000">
+  </a-entity>
+
+  <!-- Clickable Images -->
+
+  <a-plane class="clickable"
+           src="burger.png"
+           position="-3 1.8 -5.9"
+           width="1.8" height="2.2"
+           show-equipment="message: Tasty Burger 🍔; model: #burger3D">
+  </a-plane>
+
+  <a-plane class="clickable"
+           src="pizza.png"
+           position="0 1.8 -5.9"
+           width="1.8" height="2.2"
+           show-equipment="message: Cheesy Pizza 🍕; model: #pizza3D">
+  </a-plane>
+
+  <a-plane class="clickable"
+           src="friedchickenimg.png"
+           position="3 1.8 -5.9"
+           width="1.8" height="2.2"
+           show-equipment="message: Crispy Chicken 🍗; model: #chicken3D">
+  </a-plane>
+
+  <a-plane class="clickable"
+           src="fries.png"
+           position="-5.8 1.8 0"
+           rotation="0 90 0"
+           width="1.8" height="1.8"
+           show-equipment="message: French Fries 🍟; model: #fries3D">
+  </a-plane>
+
+</a-scene>
+
+</body>
+</html>
